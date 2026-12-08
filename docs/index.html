@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BBSME 社区入口｜AI、大模型与 API 中转交流</title>
+  <meta name="description" content="查找 BBSME 社区的当前网址。BBSME 面向中文用户，交流人工智能工具、大语言模型和 AI API 中转站的接入与排错经验。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f5f6f2;
+      --panel: #e8efeb;
+      --ink: #162b27;
+      --muted: #485e57;
+      --rule: #cbd7d0;
+      --accent: #174c3d;
+      --on-accent: #fff;
+      --focus: #455dd1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #151e1b;
+        --panel: #1e2c27;
+        --ink: #edf5ee;
+        --muted: #b3c6bd;
+        --rule: #3d5047;
+        --accent: #a0dcc2;
+        --on-accent: #102c23;
+        --focus: #aebaff;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .frame {
+      width: min(64rem, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      padding-block: 1.25rem;
+    }
+
+    .wordmark {
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .masthead-label, .note, .footer {
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .hero {
+      padding: clamp(1.25rem, 6vw, 4rem);
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 1.25rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 4.75rem);
+      line-height: 1.13;
+      letter-spacing: -.035em;
+    }
+
+    .intro {
+      max-width: 34em;
+      margin: 1rem 0 1.5rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.125rem);
+    }
+
+    .entry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1.75rem;
+      max-width: 100%;
+      padding: .7rem 1rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: .6rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .entry:hover .entry-title { text-decoration: underline; }
+    .entry:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .domain {
+      display: block;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .8125rem;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .note { margin: .75rem 0 0; }
+
+    .topics, .first-post { margin-block: 2rem; }
+    h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem 1.5rem;
+      margin: 0;
+    }
+
+    .topic-list > div { padding-block: .75rem 0; border-top: 1px solid var(--rule); }
+    dt { font-weight: 700; }
+    dd, .first-post p { margin: .25rem 0 0; color: var(--muted); }
+    .first-post { max-width: 40em; }
+    .footer { padding-block: 1rem 1.5rem; border-top: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <span class="wordmark">BBSME</span>
+      <span class="masthead-label">中文 AI 交流社区</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="community">
+        <p class="eyebrow">社区入口</p>
+        <h1 id="community">BBSME 社区</h1>
+        <p class="intro">一个用中文交流人工智能工具和大模型实践的社区。从模型怎么选，到 AI API 中转站怎么接入，你可以在这里交流实际用过的方法和遇到的问题。</p>
+        <a class="entry" href="https://bbsme.toaiapi.com/">
+          <span>
+            <span class="entry-title">进入 BBSME 社区</span>
+            <span class="domain">bbsme.toaiapi.com</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="note">社区域名可能更换。可以收藏本页，下次从这里打开当前入口。</p>
+      </section>
+
+      <section class="topics" aria-labelledby="topics">
+        <h2 id="topics">来这里聊什么？</h2>
+        <dl class="topic-list">
+          <div>
+            <dt>AI 工具</dt>
+            <dd>分享编程助手、资料整理和日常自动化的做法。</dd>
+          </div>
+          <div>
+            <dt>大语言模型</dt>
+            <dd>讨论模型选型、上下文、调用成本和本地运行。</dd>
+          </div>
+          <div>
+            <dt>API 中转与接入</dt>
+            <dd>交流接口兼容性、计费方式、限流和常见报错。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="first-post" aria-labelledby="first-post">
+        <h2 id="first-post">发帖排查 API 问题？</h2>
+        <p>写明你调用的模型和返回的错误码，附上脱敏后的请求示例。分享日志前，请移除 API 密钥、个人信息和其他敏感内容。</p>
+      </section>
+    </main>
+
+    <footer class="footer">BBSME 社区介绍与网址导航 · 本页不提供 API 中转服务</footer>
+  </div>
+</body>
+</html>
