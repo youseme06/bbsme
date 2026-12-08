@@ -4,36 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>BBSME 社区入口｜AI、大模型与 API 中转交流</title>
-  <meta name="description" content="查找 BBSME 社区的当前网址。BBSME 面向中文用户，交流人工智能工具、大语言模型和 AI API 中转站的接入与排错经验。">
+  <title>BBsMe 社区入口｜Vibe Coding、大模型与 AI API 中转交流</title>
+  <meta name="description" content="查找 BBsMe 论坛的当前网址。这里用中文交流 Vibe Coding、AI 编程、大语言模型选型、本地部署、OpenAI 兼容 API 和中转站排错，也提供新人发帖指南。">
+  <link rel="canonical" href="https://youseme06.github.io/bbsme/">
+  <link rel="icon" href="bbsme-logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BBsMe">
+  <meta property="og:title" content="BBsMe 社区入口｜Vibe Coding、大模型与 AI API 中转交流">
+  <meta property="og:description" content="找到 BBsMe 的当前入口，从 AI 编程、大模型选型、API 接入排错等话题开始交流。">
+  <meta property="og:url" content="https://youseme06.github.io/bbsme/">
   <style>
     :root {
       color-scheme: light dark;
-      --page: #f5f6f2;
-      --panel: #e8efeb;
-      --ink: #162b27;
-      --muted: #485e57;
-      --rule: #cbd7d0;
-      --accent: #174c3d;
+      --page: #f5f7f2;
+      --paper: #fcfefa;
+      --tint: #eaf3e9;
+      --ink: #142b21;
+      --muted: #465d51;
+      --rule: #d6e1d7;
+      --accent: #126442;
       --on-accent: #fff;
-      --focus: #455dd1;
+      --focus: #106441;
+      --poster: #0c2c21;
+      --poster-ink: #f0faf1;
+      --poster-muted: #b7d3c1;
+      --poster-rule: #557c64;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --page: #151e1b;
-        --panel: #1e2c27;
-        --ink: #edf5ee;
-        --muted: #b3c6bd;
-        --rule: #3d5047;
-        --accent: #a0dcc2;
-        --on-accent: #102c23;
-        --focus: #aebaff;
+        --page: #111b16;
+        --paper: #17251e;
+        --tint: #1b3026;
+        --ink: #ecf6ee;
+        --muted: #b3c8ba;
+        --rule: #3b5547;
+        --accent: #a1e6b8;
+        --on-accent: #0d281d;
+        --focus: #a1e6b8;
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     body {
       margin: 0;
       background: var(--page);
@@ -42,150 +54,344 @@
       line-height: 1.65;
     }
 
-    .frame {
-      width: min(64rem, 100% - 2rem);
-      margin-inline: auto;
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    p, ul, ol, dl { margin: 0; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(71rem, 100% - 2rem); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 2;
+      top: 1rem;
+      left: 1rem;
+      padding: .55rem .9rem;
+      border-radius: .5rem;
+      background: var(--paper);
+      transform: translateY(calc(-100% - 1.5rem));
     }
+    .skip-link:focus { transform: none; }
 
-    .masthead {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem 1rem;
-      padding-block: 1.25rem;
+    .site-header, .site-nav, .brand, .site-footer { display: flex; align-items: center; }
+    .site-header { justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; padding-block: 1.1rem; }
+    .brand { gap: .6rem; color: var(--ink); font-size: 1.2rem; font-weight: 800; text-decoration: none; }
+    .brand-icon {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: .7rem;
+      background: var(--paper);
     }
-
-    .wordmark {
-      font-weight: 800;
-      letter-spacing: .1em;
-    }
-
-    .masthead-label, .note, .footer {
-      color: var(--muted);
-      font-size: .875rem;
-    }
+    .brand small { display: block; color: var(--muted); font-size: .73rem; font-weight: 500; line-height: 1.3; }
+    .site-nav { flex-wrap: wrap; gap: .3rem clamp(.65rem, 2.5vw, 1.65rem); font-size: .9rem; }
+    .site-nav a { padding-block: .35rem; color: var(--muted); font-weight: 600; text-decoration: none; }
+    .site-nav a:hover, .brand:hover { color: var(--accent); text-decoration: underline; }
+    .site-nav .repo-link { color: var(--ink); }
 
     .hero {
-      padding: clamp(1.25rem, 6vw, 4rem);
-      background: var(--panel);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(1.25rem, 3.6vw, 2.8rem);
+      align-items: stretch;
+      padding: clamp(1.2rem, 3.6vw, 2.8rem);
       border: 1px solid var(--rule);
-      border-radius: 1.25rem;
+      border-radius: 1.5rem;
+      background: var(--tint);
     }
-
-    .eyebrow {
-      margin: 0 0 .75rem;
+    .hero-copy { align-self: center; padding-block: .45rem; }
+    .kicker, .section-label {
       color: var(--accent);
-      font-size: .875rem;
-      font-weight: 650;
-      letter-spacing: .12em;
+      font-size: .84rem;
+      font-weight: 750;
+      letter-spacing: .08em;
     }
-
+    .kicker { display: inline-flex; align-items: center; gap: .55rem; }
+    .kicker::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+    h1, h2, h3 { margin: 0; line-height: 1.22; }
     h1 {
-      margin: 0;
-      font-size: clamp(2rem, 7vw, 4.75rem);
-      line-height: 1.13;
-      letter-spacing: -.035em;
+      margin-top: .65rem;
+      font-size: clamp(2.65rem, 7.2vw, 5.55rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.05;
     }
-
-    .intro {
-      max-width: 34em;
-      margin: 1rem 0 1.5rem;
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.125rem);
-    }
-
-    .entry {
+    h1 span { font-size: .7em; }
+    .hero-headline { margin-top: .95rem; font-size: clamp(1.23rem, 2.1vw, 1.75rem); font-weight: 700; }
+    .hero-intro { max-width: 36em; margin-top: .55rem; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+    .button {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: .75rem 1.75rem;
-      max-width: 100%;
-      padding: .7rem 1rem;
-      background: var(--accent);
-      color: var(--on-accent);
-      border-radius: .6rem;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 2.75rem;
+      padding: .55rem .9rem;
+      border: 1px solid var(--rule);
+      border-radius: .65rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: .93rem;
       font-weight: 700;
       text-decoration: none;
     }
+    .button:hover { text-decoration: underline; }
+    .button-primary { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+    .address { margin-top: .75rem; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+    .address span, .poster-label, .template-label { font-family: ui-monospace, Consolas, monospace; }
 
-    .entry:hover .entry-title { text-decoration: underline; }
-    .entry:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-
-    .domain {
-      display: block;
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: .8125rem;
-      font-weight: 400;
-      overflow-wrap: anywhere;
-    }
-
-    .note { margin: .75rem 0 0; }
-
-    .topics, .first-post { margin-block: 2rem; }
-    h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
-
-    .topic-list {
+    .poster {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-      gap: 1rem 1.5rem;
-      margin: 0;
+      grid-template-rows: auto 1fr auto;
+      gap: 1.15rem;
+      min-height: 21rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background-color: var(--poster);
+      background-image:
+        linear-gradient(#ffffff0d 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0d 1px, transparent 1px),
+        radial-gradient(ellipse at center, #156344, transparent 75%);
+      background-size: 1.5rem 1.5rem, 1.5rem 1.5rem, auto;
+      color: var(--poster-ink);
+    }
+    .poster-label { color: var(--poster-muted); font-size: .85rem; letter-spacing: .07em; }
+    .poster-art {
+      display: grid;
+      place-items: center;
+      place-self: center;
+      width: min(76%, 14.5rem);
+      aspect-ratio: 1;
+      padding: .85rem;
+      border: 1px solid var(--poster-rule);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--poster) 54%, transparent);
+      box-shadow: 0 0 0 .58rem #ffffff0a;
+    }
+    .poster-art img { width: 100%; height: auto; }
+    .poster-caption { padding-top: .8rem; border-top: 1px solid var(--poster-rule); font-size: .92rem; font-weight: 650; }
+
+    .section { margin-block-start: clamp(3rem, 7vw, 5rem); scroll-margin-top: 1rem; }
+    .section-label { margin-bottom: .45rem; }
+    h2 { font-size: clamp(1.55rem, 3.1vw, 2.4rem); letter-spacing: -.025em; }
+    .section-intro { max-width: 43em; margin-top: .6rem; color: var(--muted); }
+    .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1.2rem; }
+    .topic {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      padding: clamp(.95rem, 2.5vw, 1.45rem);
+      border: 1px solid var(--rule);
+      border-radius: .9rem;
+      background: var(--paper);
+    }
+    .topic-icon {
+      display: grid;
+      place-items: center;
+      width: 2.55rem;
+      height: 2.55rem;
+      margin-bottom: .77rem;
+      border-radius: .68rem;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .topic h3 { font-size: clamp(1.08rem, 1.75vw, 1.3rem); }
+    .topic p { margin-top: .5rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding: .95rem 0 0; list-style: none; }
+    .tags li { padding: .12rem .53rem; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: .78rem; }
+
+    .guide, .faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); }
+    .guide {
+      padding: clamp(1.15rem, 3.6vw, 2.55rem);
+      border: 1px solid var(--rule);
+      border-radius: 1.15rem;
+      background: var(--tint);
+    }
+    .steps { margin-top: .75rem; padding-inline-start: 1.4rem; }
+    .steps li { padding-inline-start: .1rem; }
+    .steps li + li { margin-top: .5rem; }
+    .steps li::marker { color: var(--accent); font-weight: 750; }
+    .steps strong { display: block; }
+    .steps span { color: var(--muted); }
+    .post-template {
+      align-self: start;
+      padding: clamp(.9rem, 3vw, 1.5rem);
+      border: 1px solid var(--rule);
+      border-radius: .85rem;
+      background: var(--paper);
+    }
+    .template-label { margin-bottom: .65rem; color: var(--accent); font-size: .83rem; font-weight: 700; }
+    .template-fields { display: grid; gap: .5rem .65rem; grid-template-columns: max-content minmax(0, 1fr); font-size: .92rem; }
+    .template-fields dt { font-weight: 700; }
+    .template-fields dd { margin: 0; color: var(--muted); }
+    .template-note { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; }
+
+    .faq-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+    .faq-list { display: grid; gap: .65rem; }
+    .faq-list details { min-width: 0; border: 1px solid var(--rule); border-radius: .8rem; background: var(--paper); }
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .7rem;
+      cursor: pointer;
+      padding: .75rem .95rem;
+      font-weight: 700;
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary:hover { color: var(--accent); }
+    .faq-list details p { padding: 0 .95rem .85rem; color: var(--muted); }
+    .faq-icon { position: relative; flex: 0 0 1rem; height: 1rem; color: var(--accent); }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; inset: calc(50% - 1px) 1px auto; height: 2px; background: currentColor; }
+    .faq-icon::after { transform: rotate(90deg); }
+    details[open] .faq-icon::after { display: none; }
+
+    .site-footer {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+      margin-block-start: clamp(3rem, 7vw, 5rem);
+      padding-block: 1.15rem 1.75rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: .85rem;
     }
 
-    .topic-list > div { padding-block: .75rem 0; border-top: 1px solid var(--rule); }
-    dt { font-weight: 700; }
-    dd, .first-post p { margin: .25rem 0 0; color: var(--muted); }
-    .first-post { max-width: 40em; }
-    .footer { padding-block: 1rem 1.5rem; border-top: 1px solid var(--rule); }
+    @media (max-width: 48rem) {
+      .hero, .guide, .faq-layout { grid-template-columns: minmax(0, 1fr); }
+      .poster { grid-template: auto auto / 4.5rem minmax(0, 1fr); min-height: 0; gap: .15rem .85rem; padding: .95rem; }
+      .poster-label { grid-area: 1 / 2; align-self: end; }
+      .poster-art { grid-area: 1 / 1 / 3 / 2; width: 100%; padding: .28rem; box-shadow: none; }
+      .poster-caption { grid-area: 2 / 2; align-self: start; padding: 0; border: 0; }
+    }
+    @media (max-width: 34rem) {
+      .site-header { padding-top: .8rem; }
+      .site-nav { width: 100%; }
+      .topic-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
-<body>
-  <div class="frame">
-    <header class="masthead">
-      <span class="wordmark">BBSME</span>
-      <span class="masthead-label">中文 AI 交流社区</span>
-    </header>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header shell">
+    <a class="brand" href="#top">
+      <span class="brand-icon"><img src="bbsme-logo.webp" width="32" height="32" alt=""></span>
+      <span>BBsMe<small>中文 AI 交流社区</small></span>
+    </a>
+    <nav class="site-nav" aria-label="站内导航">
+      <a href="#topics">讨论主题</a>
+      <a href="#start">发帖指南</a>
+      <a href="#faq">常见问题</a>
+      <a class="repo-link" href="https://github.com/youseme06/bbsme">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="community">
-        <p class="eyebrow">社区入口</p>
-        <h1 id="community">BBSME 社区</h1>
-        <p class="intro">一个用中文交流人工智能工具和大模型实践的社区。从模型怎么选，到 AI API 中转站怎么接入，你可以在这里交流实际用过的方法和遇到的问题。</p>
-        <a class="entry" href="https://bbsme.toaiapi.com/">
-          <span>
-            <span class="entry-title">进入 BBSME 社区</span>
-            <span class="domain">bbsme.toaiapi.com</span>
-          </span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <p class="note">社区域名可能更换。可以收藏本页，下次从这里打开当前入口。</p>
-      </section>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="community">
+      <div class="hero-copy">
+        <p class="kicker">AI 时代 · Vibe Coding</p>
+        <h1 id="community">BBsMe <span>社区</span></h1>
+        <p class="hero-headline">用 AI 做项目，也把经验讲明白。</p>
+        <p class="hero-intro">这是一个中文人工智能（AI）交流论坛。从 AI 辅助编程和大模型选型，到 OpenAI 兼容 API 接入，你可以在这里交流实际用过的方法、踩过的坑和验证过的解决方案。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://bbsme.toaiapi.com/">进入 BBsMe 论坛 <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#topics">浏览讨论主题 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="address">当前社区网址：<span>bbsme.toaiapi.com</span></p>
+      </div>
+      <div class="poster">
+        <p class="poster-label">BBsMe / 社区指南</p>
+        <div class="poster-art"><img src="bbsme-logo.webp" width="360" height="360" alt=""></div>
+        <p class="poster-caption">需求梳理 · 实现验证 · 项目复盘</p>
+      </div>
+    </section>
 
-      <section class="topics" aria-labelledby="topics">
-        <h2 id="topics">来这里聊什么？</h2>
-        <dl class="topic-list">
-          <div>
-            <dt>AI 工具</dt>
-            <dd>分享编程助手、资料整理和日常自动化的做法。</dd>
-          </div>
-          <div>
-            <dt>大语言模型</dt>
-            <dd>讨论模型选型、上下文、调用成本和本地运行。</dd>
-          </div>
-          <div>
-            <dt>API 中转与接入</dt>
-            <dd>交流接口兼容性、计费方式、限流和常见报错。</dd>
-          </div>
+    <section class="section" id="topics" aria-labelledby="topics-title">
+      <p class="section-label">01 / 讨论主题</p>
+      <h2 id="topics-title">从你正在解决的问题开始</h2>
+      <p class="section-intro">按任务、模型名称或错误码找到讨论方向。已经跑通的项目、暂时卡住的尝试，都可以成为一个好话题。</p>
+      <div class="topic-grid">
+        <article class="topic">
+          <span class="topic-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg></span>
+          <h3>Vibe Coding 与 AI 编程</h3>
+          <p>在 Cursor 等 AI 编程工具里把自然语言需求拆成小任务。从原型、提示词迭代到 Git 版本管理，交流如何用代码审查和测试验证 AI 的改动。</p>
+          <ul class="tags" aria-label="相关主题"><li>AI 编程工具</li><li>提示词</li><li>代码审查</li></ul>
+        </article>
+        <article class="topic">
+          <span class="topic-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+          <h3>大语言模型选型与本地部署</h3>
+          <p>对比 DeepSeek、通义千问（Qwen）和 Llama 的上下文、响应速度及 Token 成本。用 Ollama 本地运行时，也可以分享模型量化、显存与部署经验。</p>
+          <ul class="tags" aria-label="相关主题"><li>DeepSeek</li><li>Qwen</li><li>Ollama</li></ul>
+        </article>
+        <article class="topic">
+          <span class="topic-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4"/></svg></span>
+          <h3>AI API 中转站与接口排错</h3>
+          <p>围绕 OpenAI 兼容接口，核对 Base URL、模型名称、鉴权和计费方式；分享接口不兼容、限流、额度不足及请求超时的排查记录。</p>
+          <ul class="tags" aria-label="相关主题"><li>OpenAI 兼容 API</li><li>Base URL</li><li>429 限流</li></ul>
+        </article>
+        <article class="topic">
+          <span class="topic-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8.6-4 6.8m7-6.8 4 6.8M8 18h8"/></svg></span>
+          <h3>RAG 知识库与 AI Agent</h3>
+          <p>从检索增强生成（RAG）和知识库问答，到智能体的 MCP 工具接入，交流文档准备、检索策略和自动化工作流的效果验证。</p>
+          <ul class="tags" aria-label="相关主题"><li>知识库问答</li><li>MCP</li><li>AI 工作流</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section guide" id="start" aria-labelledby="start-title">
+      <div>
+        <p class="section-label">02 / 发帖指南</p>
+        <h2 id="start-title">把问题写到别人能复现</h2>
+        <ol class="steps">
+          <li><strong>先搜相似的案例</strong><span>尝试同时搜索模型名称和错误码，例如「模型名 + 429」。</span></li>
+          <li><strong>描述你观察到的现象</strong><span>区分预期和实际结果，贴出足以复现的最小示例。</span></li>
+          <li><strong>找到答案后补上验证结果</strong><span>写明哪个设置或步骤解决了问题，方便后来的人判断是否适用。</span></li>
+        </ol>
+      </div>
+      <div class="post-template">
+        <p class="template-label">发帖模板</p>
+        <dl class="template-fields">
+          <dt>目标</dt><dd>想实现什么？</dd>
+          <dt>环境</dt><dd>工具、系统、模型和版本</dd>
+          <dt>复现</dt><dd>最小步骤、错误码及脱敏日志</dd>
+          <dt>已尝试</dt><dd>对比过哪些设置？结果如何？</dd>
         </dl>
-      </section>
+        <p class="template-note">贴请求或日志之前，请移除 API 密钥、Cookie 和个人信息。</p>
+      </div>
+    </section>
 
-      <section class="first-post" aria-labelledby="first-post">
-        <h2 id="first-post">发帖排查 API 问题？</h2>
-        <p>写明你调用的模型和返回的错误码，附上脱敏后的请求示例。分享日志前，请移除 API 密钥、个人信息和其他敏感内容。</p>
-      </section>
-    </main>
+    <section class="section faq-layout" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="section-label">03 / 常见问题</p>
+        <h2 id="faq-title">第一次来 BBsMe？</h2>
+        <p class="section-intro">从这些问题了解论坛定位，再到社区里搜索与你的项目相关的讨论。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>怎样找到 BBsMe 论坛的最新网址？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>社区域名可能更换。可以收藏本页或 GitHub 仓库，回来时以<a href="#community">页面上方的当前社区入口</a>为准。</p>
+        </details>
+        <details>
+          <summary>什么是 Vibe Coding？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>它是用自然语言描述需求、让 AI 辅助生成或修改代码的一种做法。开始时先写清目标与验收条件；拿到代码后，仍应审查改动、运行测试，并保留能回退的版本。</p>
+        </details>
+        <details>
+          <summary>API 中转站是什么？这个页面提供中转服务吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>API 中转服务通常会把你的请求转发到上游模型服务，接入方式、可用模型和价格取决于服务商。本页不提供中转服务，只介绍社区和讨论方向。选择第三方接口前，请核对其服务条款、限额、计费及数据处理方式。</p>
+        </details>
+        <details>
+          <summary>API 调用遇到 401 或 429，可以先查什么？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>401 通常先检查 Base URL、认证方式和密钥是否有效；429 通常要核对请求频率、令牌限额或账户配额。以服务返回的错误正文为准，需要求助时只贴脱敏后的请求示例。</p>
+        </details>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">BBSME 社区介绍与网址导航 · 本页不提供 API 中转服务</footer>
-  </div>
+  <footer class="site-footer shell">
+    <p>BBsMe · 社区入口与技术讨论指南</p>
+    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>
