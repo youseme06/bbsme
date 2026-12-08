@@ -12,6 +12,21 @@ BBSME 是一个面向中文用户的技术交流社区。你可以在这里分�
 
 遇到 API 调用问题？发帖时可以附上模型名称、错误码和脱敏后的请求示例。请不要公开 API 密钥或个人信息。
 
+## BBSME 用户数量增长
+
+![BBSME 论坛用户总数趋势。只有一天的记录时显示人数，两天起显示折线。](assets/forum-user-growth.svg)
+
+图中记录的是论坛首页右侧「站点统计」里的**用户总数**，不是每日新增人数。日期以北京时间为准，未采样的日期不补值。[查看采样记录（CSV）](data/forum-user-counts.csv)。
+
+<details>
+<summary>如何更新统计</summary>
+
+[GitHub Actions 工作流](.github/workflows/user-growth.yml)计划每天北京时间 09:23 采样一次，也可在仓库的 **Actions → 更新论坛用户趋势 → Run workflow** 手动运行。同一天重新采样时会更新当天的记录。读取失败时保留上一次成功的统计。
+
+本地可用 Python 3.10 或更新版本运行 `python scripts/update_user_growth.py`，不需要安装依赖。脚本从本页顶部的「当前社区入口」读取网址；更换域名后，新首页需要继续公开显示统计卡片。
+
+</details>
+
 ## 下次怎么找到 BBSME？
 
 社区域名可能更换。可以收藏这个 GitHub 仓库，下次从仓库首页打开上方的当前入口。本仓库只负责社区介绍和网址导航，不提供 API 中转服务。
