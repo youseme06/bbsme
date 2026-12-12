@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-labelledby="chart-title chart-description">
 <title id="chart-title">BBSME 论坛用户总数趋势</title>
-<desc id="chart-description">从 2026-12-08 到 2026-12-11 的用户总数；最新记录为 141 人。</desc>
+<desc id="chart-description">从 2026-12-08 到 2026-12-12 的用户总数；最新记录为 153 人。</desc>
 <style>
   :root {
     color-scheme: light dark;
@@ -35,19 +35,22 @@
 <text x="24.00" y="62.00" class="muted" text-anchor="start">北京时间 · 单位：人</text>
 <line x1="76" x2="572" y1="253.00" y2="253.00" class="baseline"/>
 <text x="64.00" y="258.00" class="muted" text-anchor="end">0</text>
-<line x1="76" x2="572" y1="197.33" y2="197.33" class="grid"/>
-<text x="64.00" y="202.33" class="muted" text-anchor="end">50</text>
-<line x1="76" x2="572" y1="141.67" y2="141.67" class="grid"/>
-<text x="64.00" y="146.67" class="muted" text-anchor="end">100</text>
+<line x1="76" x2="572" y1="211.25" y2="211.25" class="grid"/>
+<text x="64.00" y="216.25" class="muted" text-anchor="end">50</text>
+<line x1="76" x2="572" y1="169.50" y2="169.50" class="grid"/>
+<text x="64.00" y="174.50" class="muted" text-anchor="end">100</text>
+<line x1="76" x2="572" y1="127.75" y2="127.75" class="grid"/>
+<text x="64.00" y="132.75" class="muted" text-anchor="end">150</text>
 <line x1="76" x2="572" y1="86.00" y2="86.00" class="grid"/>
-<text x="64.00" y="91.00" class="muted" text-anchor="end">150</text>
+<text x="64.00" y="91.00" class="muted" text-anchor="end">200</text>
 <text x="76.00" y="280.00" class="muted" text-anchor="start">2026-12-08</text>
-<text x="241.33" y="280.00" class="muted" text-anchor="middle">2026-12-09</text>
-<text x="572.00" y="280.00" class="muted" text-anchor="end">2026-12-11</text>
-<polyline class="series" points="76.00,215.15 241.33,204.01 406.67,104.93 572.00,96.02"/>
-<circle cx="76.00" cy="215.15" r="5" class="mark"/>
-<circle cx="241.33" cy="204.01" r="5" class="mark"/>
-<circle cx="406.67" cy="104.93" r="5" class="mark"/>
-<circle cx="572.00" cy="96.02" r="5" class="mark"/>
-<text x="572.00" y="84.02" class="last" text-anchor="end">141 人</text>
+<text x="324.00" y="280.00" class="muted" text-anchor="middle">2026-12-10</text>
+<text x="572.00" y="280.00" class="muted" text-anchor="end">2026-12-12</text>
+<polyline class="series" points="76.00,224.61 200.00,216.26 324.00,141.94 448.00,135.26 572.00,125.25"/>
+<circle cx="76.00" cy="224.61" r="5" class="mark"/>
+<circle cx="200.00" cy="216.26" r="5" class="mark"/>
+<circle cx="324.00" cy="141.94" r="5" class="mark"/>
+<circle cx="448.00" cy="135.26" r="5" class="mark"/>
+<circle cx="572.00" cy="125.25" r="5" class="mark"/>
+<text x="572.00" y="113.25" class="last" text-anchor="end">153 人</text>
 </svg>
