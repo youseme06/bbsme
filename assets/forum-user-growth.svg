@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-labelledby="chart-title chart-description">
 <title id="chart-title">BBSME 论坛用户总数趋势</title>
-<desc id="chart-description">从 2026-12-08 到 2026-12-14 的用户总数；最新记录为 153 人。</desc>
+<desc id="chart-description">从 2026-12-08 到 2026-12-15 的用户总数；最新记录为 153 人。</desc>
 <style>
   :root {
     color-scheme: light dark;
@@ -44,15 +44,16 @@
 <line x1="76" x2="572" y1="86.00" y2="86.00" class="grid"/>
 <text x="64.00" y="91.00" class="muted" text-anchor="end">200</text>
 <text x="76.00" y="280.00" class="muted" text-anchor="start">2026-12-08</text>
-<text x="324.00" y="280.00" class="muted" text-anchor="middle">2026-12-11</text>
-<text x="572.00" y="280.00" class="muted" text-anchor="end">2026-12-14</text>
-<polyline class="series" points="76.00,224.61 158.67,216.26 241.33,141.94 324.00,135.26 406.67,125.25 489.33,125.25 572.00,125.25"/>
+<text x="288.57" y="280.00" class="muted" text-anchor="middle">2026-12-11</text>
+<text x="572.00" y="280.00" class="muted" text-anchor="end">2026-12-15</text>
+<polyline class="series" points="76.00,224.61 146.86,216.26 217.71,141.94 288.57,135.26 359.43,125.25 430.29,125.25 501.14,125.25 572.00,125.25"/>
 <circle cx="76.00" cy="224.61" r="5" class="mark"/>
-<circle cx="158.67" cy="216.26" r="5" class="mark"/>
-<circle cx="241.33" cy="141.94" r="5" class="mark"/>
-<circle cx="324.00" cy="135.26" r="5" class="mark"/>
-<circle cx="406.67" cy="125.25" r="5" class="mark"/>
-<circle cx="489.33" cy="125.25" r="5" class="mark"/>
+<circle cx="146.86" cy="216.26" r="5" class="mark"/>
+<circle cx="217.71" cy="141.94" r="5" class="mark"/>
+<circle cx="288.57" cy="135.26" r="5" class="mark"/>
+<circle cx="359.43" cy="125.25" r="5" class="mark"/>
+<circle cx="430.29" cy="125.25" r="5" class="mark"/>
+<circle cx="501.14" cy="125.25" r="5" class="mark"/>
 <circle cx="572.00" cy="125.25" r="5" class="mark"/>
 <text x="572.00" y="113.25" class="last" text-anchor="end">153 人</text>
 </svg>
